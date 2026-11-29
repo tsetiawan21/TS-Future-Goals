@@ -46,7 +46,7 @@ jobs:
         run: |
           M=android/app/src/main/AndroidManifest.xml
           for p in POST_NOTIFICATIONS SCHEDULE_EXACT_ALARM VIBRATE; do
-            grep -q "android.permission.$p" "$M" || sed -i "s|<application|<uses-permission android:name=\"android.permission.$p\" />\n    <application\vert{}" "$M"
+            grep -q "android.permission.$p" "$M" || sed -i "s|<application|<uses-permission android:name=\"android.permission.$p\" />\n    <application|" "$M"
           done
           grep "uses-permission" "$M"
       - name: Add App Lock (the native part that blocks the apps you choose)
@@ -87,4 +87,12 @@ jobs:
           name: ts-apk
           path: TS.apk
       - name: Publish release (direct APK download)
-        uses: soft
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: TS build ${{ github.run_number }}
+          body: |
+            TS build ${{ github.run_number }}. Download `TS.apk` on your phone and install it over the old one: your data stays.
+            The build number is shown at the bottom of the Today tab.
+            App Lock (Forge > Lock): ${{ env.APPLOCK == 'yes' && 'Included' || 'NOT included in this build, the native part did not build. Check the "Build debug APK" step.' }}
+          files: TS.apk
