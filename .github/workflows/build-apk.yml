@@ -79,12 +79,11 @@ jobs:
       - name: Name the APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk TS.apk
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ts-apk
-          path: TS.apk
-      - name: Publish release (direct APK download)
-        uses: softprops/action-gh-release@v2
+        - name: Upload APK artifact
+  uses: actions/upload-artifact@v4
+  with:
+    name: ts-apk
+    path: TS.apk
         with:
           tag_name: build-${{ github.run_number }}
           name: TS build ${{ github.run_number }}
